@@ -1,0 +1,21 @@
+name: Sync Substack to Notion
+
+on:
+  schedule:
+    # Every evening, about 22:30 Stockholm time (GitHub uses UTC).
+    - cron: "34 21 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync notes and articles
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: python sync.py
