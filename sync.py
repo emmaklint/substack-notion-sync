@@ -260,6 +260,7 @@ def sync_articles():
 
 
 if __name__ == "__main__":
+    print("---", datetime.now(TZ).isoformat(timespec="seconds"))
     which = sys.argv[1:] or ["notes", "articles"]
     failed = False
     for job in which:
